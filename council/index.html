@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AI Generated · Loot council</title>
+<link rel="icon" href="../img/guild.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#0b1220;--surface:#121b2e;--sunken:#0e1626;--line:#22304b;--line2:#30405f;--ink:#ede8e4;--ink2:#c9ccd6;--muted:#9aa3b5;
+--maroon:#7a1e2c;--maroon2:#5c1621;--acc:#e5596e;--gold:#f0b24a;--good:#5fcf80;--warn:#f0b24a;--bad:#f0707f;
+--Warrior:#c69b6d;--Paladin:#f48cba;--Hunter:#aad372;--Rogue:#fff468;--Priest:#f2f2f2;--Shaman:#4aa3ff;--Mage:#3fc7eb;--Warlock:#9b9cf5;--Druid:#ff7c0a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#app{display:contents}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 72px;display:flex;flex-direction:column;gap:24px}
+h1,h2,h3{margin:0}
+.mast{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:12px;background:linear-gradient(90deg,var(--maroon2),var(--surface) 70%);border:1px solid var(--line)}
+.mast img{width:84px;height:84px;border-radius:14px;flex:none}
+.mast h1{font-family:Teko,sans-serif;font-weight:600;font-size:44px;line-height:.95}
+.mast p{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.k{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-family:Teko,sans-serif;font-weight:600;font-size:30px;line-height:1}
+.lock{max-width:420px;margin:8vh auto 0;display:flex;flex-direction:column;gap:14px;text-align:center}
+.lock form{display:flex;gap:8px}
+.lock input[type=password]{flex:1;font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--sunken);color:var(--ink);min-height:44px}
+.lock button,.btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--maroon);color:var(--ink);cursor:pointer;min-height:44px}
+.lock input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc)}
+.lock label.rm{font-size:13px;color:var(--ink2);display:flex;gap:8px;justify-content:center;align-items:center}
+.err{color:var(--bad);min-height:1.5em;font-size:14px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.improve{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.imp{background:var(--sunken);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;padding:12px 14px}
+.imp b{display:block;margin-bottom:2px}
+.imp span{font-size:13.5px;color:var(--ink2)}
+.sorts{display:flex;gap:6px;flex-wrap:wrap}
+.sorts button{font:inherit;font-family:"JetBrains Mono",monospace;font-size:11.5px;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink2);cursor:pointer;min-height:36px}
+.sorts button[aria-pressed=true]{background:var(--maroon);border-color:var(--acc);color:var(--ink)}
+.tbox{overflow-x:auto}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.t th{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:500;white-space:nowrap}
+.t th:first-child,.t td:first-child{text-align:left}
+.t td{padding:8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+.t tr.r{cursor:pointer}
+.t tr.r:hover td,.t tr.open td{background:var(--sunken)}
+.nm button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;font-weight:600}
+.badge{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;padding:0 6px;border-radius:6px;border:1px solid currentColor;line-height:1.6}
+.role{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--muted)}
+.good{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}.no{color:var(--muted)}
+.det td{padding:4px 8px 18px;text-align:left}
+.det .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 26px;font-size:13px;color:var(--ink2)}
+.det h3{font-size:11px;font-family:"JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:4px}
+.det ul{margin:0;padding-left:16px}
+.mini{width:100%;border-collapse:collapse;font-size:12.5px}
+.mini td,.mini th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:right}
+.mini td:first-child,.mini th:first-child{text-align:left}
+.bosses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.boss{background:var(--sunken);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:13px}
+.boss.down{border-color:var(--good)}
+.boss small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted)}
+a{color:var(--acc)}
+.foot{font-size:12.5px;color:var(--muted)}
+.fine{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="mast">
+<img src="../img/guild.gif" alt="AI Generated guild emblem">
+<div><p class="k">&lt;AI Generated&gt; · officers only</p><h1>Loot council</h1><p id="sub">Locked</p></div>
+</header>
+<section id="lock" class="lock" aria-labelledby="lockh">
+<h2 id="lockh">Officers' password</h2>
+<form id="f"><label for="pw" class="k" style="position:absolute;left:-9999px">Password</label><input id="pw" type="password" autocomplete="current-password" required><button type="submit">Open</button></form>
+<label class="rm"><input type="checkbox" id="rm"> Remember on this device</label>
+<p class="err" id="err" role="alert"></p>
+</section>
+<div id="app" hidden></div>
+<p class="foot">Built by the AI Generated bot from the guild's combat logs, Warcraft Logs and the nightly sims. <a href="../">Raid history (everyone)</a></p>
+</main>
+<script id="data" type="application/json">{"v":1,"iter":250000,"salt":"7LHAincxGAO/h7peBGMKaA==","iv":"Txy1sQiGcCMAAAAAAAAAAA==","tag":"fqlYf9xlZperhGcHknl0GyJJLO5IESF/Nu0WewGaDLQ=","ct":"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"}</script>
+<script>
+const L = JSON.parse(document.getElementById('data').textContent);
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const hex = a => [...new Uint8Array(a)].map(x => x.toString(16).padStart(2, '0')).join('');
+const KEY = 'aig-lc-key';
+
+async function keyBits(pw) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits({name: 'PBKDF2', hash: 'SHA-256', salt: b64(L.salt), iterations: L.iter}, base, 512));
+}
+async function open(km) {
+  const iv = b64(L.iv), ct = b64(L.ct), tag = b64(L.tag);
+  const mk = await crypto.subtle.importKey('raw', km.slice(32), {name: 'HMAC', hash: 'SHA-256'}, false, ['verify']);
+  const msg = new Uint8Array(iv.length + ct.length); msg.set(iv); msg.set(ct, iv.length);
+  if (!await crypto.subtle.verify('HMAC', mk, tag, msg)) throw new Error('wrong');
+  const ak = await crypto.subtle.importKey('raw', km.slice(0, 32), 'AES-CTR', false, ['decrypt']);
+  const gz = await crypto.subtle.decrypt({name: 'AES-CTR', counter: iv, length: 64}, ak, ct);
+  const txt = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+  return JSON.parse(txt);
+}
+async function tryKey(km, remember) {
+  const D = await open(km);
+  if (remember) localStorage.setItem(KEY, L.salt + ':' + hex(km));
+  $('#lock').hidden = true; $('#app').hidden = false; render(D);
+}
+$('#f').onsubmit = async e => {
+  e.preventDefault(); $('#err').textContent = 'Opening...';
+  try { await tryKey(await keyBits($('#pw').value), $('#rm').checked); $('#err').textContent = ''; }
+  catch (err) { $('#err').textContent = err.message == 'wrong' ? 'That password did not open it.' : 'This browser could not open the page: ' + err.message; }
+};
+(async () => {
+  const s = localStorage.getItem(KEY);
+  if (s && s.startsWith(L.salt + ':')) {
+    const km = Uint8Array.from(s.split(':')[1].match(/../g), h => parseInt(h, 16));
+    try { await tryKey(km, false); return; } catch (e) { localStorage.removeItem(KEY); }
+  }
+  $('#pw').focus();
+})();
+
+const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+const cc = c => c ? `color:var(--${esc(c)})` : '';
+const pc = p => p == null ? 'var(--muted)' : p >= 100 ? '#e5cc80' : p >= 99 ? '#e268a8' : p >= 95 ? '#ff8000' : p >= 75 ? '#b569f5' : p >= 50 ? '#4ea1ff' : p >= 25 ? '#1eff00' : '#9d9d9d';
+const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+const tone = (v, good, ok) => v >= good ? 'good' : v >= ok ? 'warn' : 'bad';
+let sort = 'att';
+
+function render(D) {
+  $('#sub').textContent = `${D.phase} · ${D.nights} raid nights since ${day(D.from)} · updated ${new Date(D.built * 1000).toLocaleString('en-US', {dateStyle: 'medium', timeStyle: 'short'})}`;
+  const bosses = D.bosses.map(b => `<div class="boss ${b.kills ? 'down' : ''}"><b>${esc(b.boss)}</b><small>${esc(b.raid)} · ${b.kills ? b.kills + ' kill' + (b.kills > 1 ? 's' : '') + ' · ' : ''}${b.pulls} pulls${!b.kills && b.best != null ? ' · best ' + b.best.toFixed(1) + '%' : ''}</small></div>`).join('');
+  $('#app').innerHTML = `
+  <section class="panel" aria-labelledby="ih"><div class="phead"><h2 id="ih">Where the raid can improve</h2></div>
+    <div class="improve">${D.improve.map(i => `<div class="imp"><b>${esc(i.head)}</b><span>${esc(i.line)}</span></div>`).join('')}</div></section>
+  <section class="panel" aria-labelledby="rh"><div class="phead"><h2 id="rh">Roster · ${esc(D.phase)}</h2>
+    <div class="sorts" role="group" aria-label="Sort roster">${[['att', 'attendance'], ['parse', 'parse'], ['cons', 'consumes'], ['deaths', 'deaths'], ['name', 'name']].map(([k, l]) => `<button data-s="${k}" aria-pressed="${sort == k}">${l}</button>`).join('')}</div></div>
+    <div class="tbox"><table class="t" id="rt"></table></div>
+    <p class="fine">Attendance counts raid nights in the logs. Consumes: share of a raider's nights with a flask, a flask or elixir, and a potion in a boss fight. Deaths and hits on others are per night. Click a raider for night by night, gear notes and sim upgrades.</p></section>
+  <section class="panel" aria-labelledby="bh"><div class="phead"><h2 id="bh">Bosses this phase</h2></div><div class="bosses">${bosses}</div></section>
+  <section class="panel" aria-labelledby="lh"><div class="phead"><h2 id="lh">Loot history</h2></div>
+    <p style="margin:0;color:var(--ink2)">Not connected yet. Loot awards from RCLootCouncil show here once they reach the bot.</p></section>`;
+  $('#app').querySelectorAll('.sorts button').forEach(b => b.onclick = () => { sort = b.dataset.s; render(D); });
+  table(D);
+}
+
+function table(D) {
+  const key = {att: r => -r.att, parse: r => -(r.parse ?? -1), cons: r => -(pct(r.flask, r.n) * 2 + pct(r.fe, r.n) + pct(r.pot, r.n)), deaths: r => -r.deaths / r.n, name: r => r.name}[sort];
+  const R = [...D.roster].sort((a, b) => { const x = key(a), y = key(b); return x < y ? -1 : x > y ? 1 : a.name.localeCompare(b.name); });
+  const rows = R.map((r, i) => {
+    const sim = r.sim ? `<h3>Sim · ${esc(r.sim.spec)} · ${r.sim.dps} dps</h3>${r.sim.ups.length ? '<ul>' + r.sim.ups.map(u => `<li><a href="https://www.wowhead.com/classic/item=${u.id}" target="_blank" rel="noopener">${esc(u.item)}</a> +${u.gain} dps</li>`).join('') + '</ul>' : 'No upgrades found'}` : '<h3>Sim</h3>Not simmed yet';
+    const kit = r.kitBad.length || r.kitGood.length ? `<h3>Gear and kit${r.kitFrom ? ' · ' + esc(r.kitFrom) : ''}</h3><ul>${r.kitBad.map(t => `<li class="warn">${esc(t.replace(/\*\*|`/g, ''))}</li>`).join('')}${r.kitGood.map(t => `<li class="good">${esc(t)}</li>`).join('')}</ul>` : '<h3>Gear and kit</h3>No gear read yet';
+    const nights = `<h3>Night by night</h3><table class="mini"><thead><tr><th>Night</th><th>Flask</th><th>Elix</th><th>Pot</th><th>Kills</th><th>Died</th><th>Parse</th></tr></thead><tbody>${r.nights.map(n => `<tr><td>${day(n.day)} ${esc(n.raid.replace('The ', '').split(' ')[0])}</td><td>${n.f ? '✓' : '-'}</td><td>${n.e ? '✓' : '-'}</td><td>${n.p ? '✓' : '-'}</td><td>${n.kills}/${n.of}</td><td>${n.deaths}</td><td style="color:${pc(n.parse)}">${n.parse ?? '-'}</td></tr>`).join('')}</tbody></table>`;
+    const dpn = r.deaths / r.n, ffn = r.ff / r.n;
+    return `<tr class="r" data-i="${i}"><td><div class="nm"><button aria-expanded="false" aria-controls="d${i}"><span style="${cc(r.cls)}">${esc(r.name)}</span>${r.parse != null ? `<span class="badge" style="color:${pc(r.parse)}">${r.parse}</span>` : ''}</button><span class="role">${esc(r.role)}</span></div></td>
+      <td class="${tone(pct(r.att, r.of), 75, 50)}">${r.att}/${r.of}</td><td class="${tone(pct(r.flask, r.n), 75, 40)}">${pct(r.flask, r.n)}%</td><td class="${tone(pct(r.fe, r.n), 90, 60)}">${pct(r.fe, r.n)}%</td><td class="${tone(pct(r.pot, r.n), 75, 40)}">${pct(r.pot, r.n)}%</td>
+      <td class="${dpn > 8 ? 'warn' : ''}">${dpn.toFixed(1)}</td><td class="${ffn >= 15 ? 'bad' : ''}">${Math.round(ffn) || '-'}</td>
+      <td class="${r.kitBad.length ? 'warn' : 'no'}">${r.kitBad.length ? r.kitBad.length + ' issue' + (r.kitBad.length > 1 ? 's' : '') : (r.kitGood.length ? 'ok' : '-')}</td><td>${r.sim ? r.sim.dps : '-'}</td></tr>
+      <tr class="det" id="d${i}" hidden><td colspan="9"><div class="g"><div>${nights}</div><div>${kit}</div><div>${sim}</div></div></td></tr>`;
+  }).join('');
+  const t = $('#rt');
+  t.innerHTML = `<thead><tr><th scope="col" style="width:28%">Raider</th><th scope="col">Nights</th><th scope="col">Flask</th><th scope="col">Flask/elix</th><th scope="col">Potion</th><th scope="col">Deaths/night</th><th scope="col">Hits on others</th><th scope="col">Gear</th><th scope="col">Sim dps</th></tr></thead><tbody>${rows}</tbody>`;
+  t.querySelectorAll('tr.r').forEach(r => r.onclick = () => {
+    const d = $('#d' + r.dataset.i), b = $('button', r), op = d.hidden;
+    d.hidden = !op; r.classList.toggle('open', op); b.setAttribute('aria-expanded', op);
+  });
+}
+</script>
+</body>
+</html>
